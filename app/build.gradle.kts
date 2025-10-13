@@ -1,3 +1,4 @@
+
 /*
  * Copyright 2022-2024 New Vector Ltd.
  *
@@ -6,11 +7,10 @@
  */
 
 @file:Suppress("UnstableApiUsage")
-
+import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
 import com.android.build.api.variant.FilterConfiguration.FilterType.ABI
 import com.android.build.gradle.internal.tasks.factory.dependsOn
 import com.android.build.gradle.tasks.GenerateBuildConfig
-import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
 import config.BuildTimeConfig
 import extension.AssetCopyTask
 import extension.GitBranchNameValueSource
@@ -27,6 +27,7 @@ import extension.setupKover
 import extension.testCommonDependencies
 import java.util.Locale
 
+
 plugins {
     id("io.element.android-compose-application")
     alias(libs.plugins.kotlin.android)
@@ -38,12 +39,14 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     // To be able to update the firebase.xml files, uncomment and build the project
     // alias(libs.plugins.gms.google.services)
+    id("com.android.application")
+    id("com.google.gms.google-services")
 }
 
 setupKover()
 
 android {
-    namespace = "io.element.android.x"
+    namespace = "tech.elmprod.chat"
 
     defaultConfig {
         applicationId = BuildTimeConfig.APPLICATION_ID
@@ -60,6 +63,7 @@ android {
         splits {
             // Configures multiple APKs based on ABI.
             abi {
+                //noinspection WrongGradleMethod
                 val buildingAppBundle = gradle.startParameter.taskNames.any { it.contains("bundle") }
 
                 // Enables building multiple APKs per ABI. This should be disabled when building an AAB.
@@ -107,7 +111,7 @@ android {
     logger.warnInBox("Building ${defaultConfig.applicationId} ($baseAppName) [$buildType]")
 
     buildTypes {
-        val oidcRedirectSchemeBase = BuildTimeConfig.METADATA_HOST_REVERSED ?: "io.element.android"
+        val oidcRedirectSchemeBase = BuildTimeConfig.METADATA_HOST_REVERSED ?: "tech.elmprod.chat"
         getByName("debug") {
             resValue("string", "app_name", "$baseAppName dbg")
             resValue(
@@ -296,6 +300,8 @@ dependencies {
     implementation(libs.serialization.json)
 
     implementation(libs.matrix.emojibase.bindings)
+    implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
+    implementation("com.google.firebase:firebase-analytics")
 
     testCommonDependencies(libs)
     testImplementation(projects.libraries.matrix.test)

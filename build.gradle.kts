@@ -21,6 +21,7 @@ plugins {
     alias(libs.plugins.ktlint)
     alias(libs.plugins.dependencygraph)
     alias(libs.plugins.sonarqube)
+    id("com.google.gms.google-services") version "4.4.3" apply false
 }
 
 tasks.register<Delete>("clean").configure {
