@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="tech.elmprod.chat" />
+                  <option name="mobileSdkAppId" value="1:753164093435:android:4fd270335bae3f8028ed5e" />
+                  <option name="projectId" value="elmprod-chat" />
+                  <option name="projectNumber" value="753164093435" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

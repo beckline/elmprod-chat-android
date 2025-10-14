@@ -46,10 +46,10 @@ plugins {
 setupKover()
 
 android {
-    namespace = "tech.elmprod.chat"
+    namespace = "io.element.android.x"
 
     defaultConfig {
-        applicationId = BuildTimeConfig.APPLICATION_ID
+        applicationId = "tech.elmprod.chat"
         targetSdk = Versions.TARGET_SDK
         versionCode = Versions.VERSION_CODE
         versionName = Versions.VERSION_NAME
@@ -302,6 +302,13 @@ dependencies {
     implementation(libs.matrix.emojibase.bindings)
     implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
     implementation("com.google.firebase:firebase-analytics")
+    // LiveKit (приблизительные версии – возьми свои рабочие, если другие)
+    implementation("io.livekit:livekit-android:1.5.7")
+    implementation("io.livekit:livekit-android-compose:1.0.3")
+
+    // Сетевое и JSON
+    implementation("com.squareup.okhttp3:okhttp:4.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 
     testCommonDependencies(libs)
     testImplementation(projects.libraries.matrix.test)
