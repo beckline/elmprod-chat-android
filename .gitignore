@@ -1,3 +1,20 @@
+﻿# IDE / OS
+*.iml
+/.idea/
+.DS_Store
+
+# Gradle & build outputs
+/.gradle/
+**/build/
+caches/
+daemon/
+native/
+wrapper/
+.tmp/
+
+# случайный локальный jar в корне android/
+android/*.jar
+
 # Built application files
 *.apk
 *.ap_
@@ -39,7 +56,6 @@ proguard/
 captures/
 
 # IntelliJ
-*.iml
 .idea/.name
 .idea/androidTestResultsUserPreferences.xml
 .idea/assetWizardSettings.xml
@@ -105,7 +121,5 @@ lint/outputs/
 lint/tmp/
 # lint/reports/
 
-/tmp
-.DS_Store
 
 checkouts/**

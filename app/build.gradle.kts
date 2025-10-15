@@ -25,8 +25,8 @@ import extension.locales
 import extension.setupDependencyInjection
 import extension.setupKover
 import extension.testCommonDependencies
-import java.util.Locale
 
+import java.util.Locale
 
 plugins {
     id("io.element.android-compose-application")
@@ -283,7 +283,7 @@ dependencies {
     if (ModulesConfig.pushProvidersConfig.includeUnifiedPush) {
         implementation(projects.libraries.pushproviders.unifiedpush)
     }
-
+    implementation("io.livekit:livekit-android:2.20.4-SNAPSHOT")
     implementation(libs.appyx.core)
     implementation(libs.androidx.splash)
     implementation(libs.androidx.core)
@@ -302,19 +302,22 @@ dependencies {
     implementation(libs.matrix.emojibase.bindings)
     implementation(platform("com.google.firebase:firebase-bom:34.3.0"))
     implementation("com.google.firebase:firebase-analytics")
-    // LiveKit (приблизительные версии – возьми свои рабочие, если другие)
-    implementation("io.livekit:livekit-android:1.5.7")
-    implementation("io.livekit:livekit-android-compose:1.0.3")
-
-    // Сетевое и JSON
-    implementation("com.squareup.okhttp3:okhttp:4.11.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
-
     testCommonDependencies(libs)
     testImplementation(projects.libraries.matrix.test)
     testImplementation(projects.services.toolbox.test)
 
     koverDependencies()
+}
+
+dependencies {
+    val livekitVersion = "2.20.3"
+
+    implementation("io.livekit:livekit-android:$livekitVersion")
+    implementation("io.livekit:livekit-android-camerax:$livekitVersion")
+    implementation("io.livekit:livekit-android-track-processors:$livekitVersion")
+    // сеть/JSON (у тебя уже есть — оставь)
+    implementation("com.squareup.okhttp3:okhttp:5.2.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
 }
 
 tasks.withType<GenerateBuildConfig>().configureEach {

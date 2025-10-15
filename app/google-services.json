@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "753164093435",
+    "project_id": "elmprod-chat",
+    "storage_bucket": "elmprod-chat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:753164093435:android:4fd270335bae3f8028ed5e",
+        "android_client_info": {
+          "package_name": "tech.elmprod.chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCuXiSkOjRf2szWfM8Rsueg9MnW4eFQuIA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

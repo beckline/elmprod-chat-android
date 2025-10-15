@@ -26,6 +26,8 @@ dependencyResolutionManagement {
                 includeModule("com.github.matrix-org", "matrix-analytics-events")
             }
         }
+        maven("https://jitpack.io")
+        maven("central.sonatype.com/repository/maven-snapshots/")
         flatDir {
             dirs("libraries/matrix/libs")
         }
